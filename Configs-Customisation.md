@@ -6,33 +6,43 @@
 - All of the configs are written in json
 ## What you can customize
 
-### Root Configs
-| Full key | Description | Extra info |
-| -------- | ----------- | ---------- | 
-| ` ` | The toplevel/root config | |
-#### Values/Sub-keys:
-| Name | Key | Type | Extra notes |
-| ---- | --- | ---- | ----------- |
-| Background color | `bgColor` | `RGBA_float` | |
-| Check error | `checkError` | `boolean` | :warning: Deprecated!!! :warning: |
-| World Generation | `generation` | `GenerationConfig` | |
-| Controls | `controls` | `ControlsConfig` | |
-| Player configs | `player` | `PlayerConfig` | Has stuff that affects gameplay |
-| Shader | `shader` | `ShaderConfig` | :exclamation: Internal |
-| Texture Atlas | `atlas` | `AtlasConfig` | :exclamation: Internal |
+### Root config
+| Key          | Type               | Description | Status |
+| ------------ | ------------------ | ----------- | ------ |
+| ` `          | `Config`           | The root.toplevel config. Everything else is directly or indirectly a sub-key of this |
+| `bgColor`    | `RGBA_float`       | Background color |
+| `checkError` | `boolean`          | Check WebGL errors at runtime? | :warning: Deprecated :warning: |
+| `generation` | [`GenerationConfig`](#generationconfig) | World Generation |
+| `controls`   | `ControlsConfig`   | Controls | |
+| `player`     | `PlayerConfig`     | Player configs (Has stuff that affects gameplay) | |
+| `shader`     | `ShaderConfig`     | Shader | :exclamation: Internal |
+| `atlas`      | `AtlasConfig`      | Texture Atlas | :exclamation: Internal |
 
-### World generation configs
-| Full key | Description | Extra info |
-| -------- | ----------- | ---------- | 
-| `generation` | World generation | |
-#### Values/Sub-keys
-| Name | Key | Type | Extra notes |
-| ---- | --- | ---- | ----------- |
-| Seed | `seed` | `number \| string` | |
-| Is Test World ? | `isTestWorld` | `boolean` | Display a test world with all blocks in a flat surface? |
-| World size | `wSize` | `Vec3` | |
-| Base terrain noise | `baseTerrain` | `NoiseConfig` | Defines shape of terrain height |
-| Stone offset noise | `stoneOffset` | `NoiseConfig` | Defines offset of stone level compared to base terrain |
+### `GenerationConfig`
+| Key          | Type               | Description | Status |
+| ------------ | ------------------ | ----------- | ------ |
+| `seed` | `number \| string` | Seed | |
+| `isTestWorld` | `boolean` | Generate a test world with all blocks in the game in a flat surface? | |
+| `wSize` | `Vec3<int>` | World size | |
+| `chunkSize` | `Vec3<int>` | Chunk size | |
+| `nTrees` | `int` | Number of trees in world | |
+| `treeRadius` | `Vec2<int>` | Radius of each tree in which to avoid placing other trees |
+| `treeCollideAction` | [`TreeCollideAction`](#treecollideaction) | What to do about trees being placed within `treeRadius` of each other |
+| `baseTerrain` | [`NoiseConfig`](#noiseconfig) | Base terrain noise: Defines shape of terrain height |
+| `stoneOffset` | [`NoiseConfig`](#noiseconfig) | Stone offset noise: Defines offset of stone level compared to base terrain |
 
+#### `NoiseConfig`
+| Key | Type | Description | Status |
+| --- | ---- | ----------- | ------ |
+| `nScale` | `Vec3<float>` | How much to enlarge the noise in each direction |
+| `octaveMult` | `Vec3<float>` | The multiplier from each octave/layer to the next |
+| `layers` | `int` | How many layer/octaves to use |
+| `nMedian` | `float \| 'auto'` | Median value of the noise. |
 
-
+#### `TreeCollideAction`
+Possible values:
+| Value     | Description |
+| --------- | ----------- |
+| `'place'` | Place the tree anyway |
+| `'skip'`  | Don't place the tree |
+| `'avoid'` | Avoid placing tree in the `treeCollideRadius`; try and find unoccupied place to place tree |
