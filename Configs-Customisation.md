@@ -71,7 +71,7 @@ Possible values:
 
 
 ## Internal configs (:exclamation: Internal)
-The keys marked as internal as the status or that are in this section are internal and may be changed or removed at any time. Do not reply on these unless you really have to.
+The keys marked as internal as the status or that are in this section are internal and may be changed or removed at any time. Do not rely on these unless you really have to.
 
 ### `ShaderConfig`
 | Key | Type | Description | Status |
