@@ -12,7 +12,7 @@
 | ------------ | ------------------ | ----------- | ------ |
 | ` `          | [`Config`](#root-config)           | The root.toplevel config. Everything else is directly or indirectly a sub-key of this |
 | `bgColor`    | `RGBA_float`       | Background color |
-| `checkError` | `boolean`          | Check WebGL errors at runtime? | :warning: Deprecated :warning: |
+| `checkError` | `boolean`          | Check WebGL errors at runtime? | :warning: Deprecated, will be removed in 0.4.0 :warning: |
 | `generation` | [`GenerationConfig`](#generationconfig) | World Generation |
 | `controls`   | [`ControlsConfig`](#controlsconfig)   | Controls | |
 | `player`     | [`PlayerConfig`](#playerconfig)     | Player configs (Has stuff that affects gameplay) | |
